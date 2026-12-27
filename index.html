@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<title>ASTRO AI 6.3 ULTRA INFINITY</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b18;color:#f4f5ff;font-family:Arial,sans-serif}
+header{padding:20px;background:#10152b;border-bottom:1px solid #293252}
+.logo{font-size:22px;font-weight:bold;color:#a995ff}
+header small{display:block;color:#9da9ca;margin-top:6px}
+nav{display:flex;gap:8px;overflow:auto;padding:12px;background:#0d1225}
+button{border:1px solid #343d65;background:#171e39;color:white;padding:12px 15px;border-radius:12px;cursor:pointer}
+button:hover{background:#34305e}
+main{max-width:900px;margin:auto;padding:18px}
+.page{display:none}
+.page.active{display:block}
+h1{font-size:26px}
+h2{color:#b8a8ff}
+.card{background:#111831;border:1px solid #293456;border-radius:16px;padding:17px;margin:12px 0}
+input,textarea{width:100%;padding:14px;border-radius:10px;border:1px solid #3a456b;background:#090f21;color:white;margin:8px 0}
+textarea{min-height:100px;resize:vertical}
+.primary{background:#6751c9;border:0}
+.message{background:#20294a;padding:12px;border-radius:12px;margin:10px 0;white-space:pre-wrap}
+.muted{color:#9ba7c7}
+footer{text-align:center;padding:30px;color:#7783a6}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">✦ ASTRO AI 6.3 ULTRA INFINITY</div>
+ <small>Твоя вселенная искусственного интеллекта</small>
+</header>
+
+<nav>
+ <button onclick="showPage('home')">Главная</button>
+ <button onclick="showPage('brain')">ASTRO BRAIN</button>
+ <button onclick="showPage('coder')">ASTRO CODER</button>
+ <button onclick="showPage('games')">GAME STUDIO</button>
+ <button onclick="showPage('creator')">CREATOR</button>
+ <button onclick="showPage('projects')">Проекты</button>
+ <button onclick="showPage('director')">Директор</button>
+</nav>
+
+<main>
+<section id="home" class="page active">
+ <div class="card">
+  <h1>Добро пожаловать в ASTRO AI 🚀</h1>
+  <p>Открой новые возможности искусственного интеллекта.</p>
+  <button class="primary" onclick="showPage('brain')">Начать общение</button>
+ </div>
+ <div class="card">
+  <h2>Твои инструменты</h2>
+  <p>🧠 ASTRO BRAIN — AI-чат</p>
+  <p>💻 ASTRO CODER — помощник по коду</p>
+  <p>🎮 GAME STUDIO — игровые идеи</p>
+  <p>🎨 CREATOR — творчество</p>
+ </div>
+ <div class="card">
+  <h2>Статус системы</h2>
+  <p>Интерфейс: активен</p>
+  <p>AI-сервер: не подключён</p>
+ </div>
+</section>
+
+<section id="brain" class="page">
+ <h1>🧠 ASTRO BRAIN</h1>
+ <div class="card">
+  <div id="chat">
+   <div class="message">Привет! Я демонстрационный интерфейс ASTRO AI. Настоящая AI-модель пока не подключена.</div>
+  </div>
+  <textarea id="question" placeholder="Напиши своё сообщение..."></textarea>
+  <button class="primary" onclick="sendMessage()">Отправить</button>
+  <button onclick="document.getElementById('question').value=''">Очистить поле</button>
+ </div>
+</section>
+
+<section id="coder" class="page">
+ <h1>💻 ASTRO CODER</h1>
+ <div class="card">
+  <p>Помощник для работы с программным кодом.</p>
+  <textarea placeholder="Опиши программу, которую хочешь создать..."></textarea>
+  <p class="muted">Для генерации настоящего кода подключи AI API на сервере.</p>
+ </div>
+</section>
+
+<section id="games" class="page">
+ <h1>🎮 GAME STUDIO</h1>
+ <div class="card">
+  <p>Придумывай игровые миры и проекты.</p>
+  <input id="gameName" placeholder="Название игры">
+  <textarea id="gameIdea" placeholder="Опиши идею игры"></textarea>
+  <button class="primary" onclick="saveIdea('gameName','gameIdea')">Сохранить идею</button>
+ </div>
+</section>
+
+<section id="creator" class="page">
+ <h1>🎨 CREATOR</h1>
+ <div class="card">
+  <p>Пространство для творческих идей.</p>
+  <textarea id="creativeText" placeholder="Напиши свою идею..."></textarea>
+  <button class="primary" onclick="saveText()">Сохранить текст</button>
+ </div>
+</section>
+
+<section id="projects" class="page">
+ <h1>📁 Мои проекты</h1>
+ <div class="card">
+  <input id="projectName" placeholder="Название проекта">
+  <textarea id="projectDesc" placeholder="Описание проекта"></textarea>
+  <button class="primary" onclick="addProject()">Добавить проект</button>
+ </div>
+ <div id="projectList"></div>
+</section>
+
+<section id="director" class="page">
+ <h1>👑 DIRECTOR PANEL</h1>
+ <div class="card">
+  <h2>Демонстрационная панель владельца</h2>
+  <p>Этот экран пока является макетом. Он не подтверждает личность владельца и не защищает административные действия.</p>
+  <p>Для настоящей роли OWNER нужна серверная авторизация.</p>
+  <h2>Управление ASTRO AI</h2>
+  <p>Пользователи: подключить базу данных</p>
+  <p>Подписки: подключить серверную систему</p>
+  <p>Промокоды: подключить проверку на сервере</p>
+  <p>Статистика: подключить базу данных</p>
+ </div>
+</section>
+</main>
+
+<footer>ASTRO AI 6.3 ULTRA INFINITY · 2026</footer>
+
+<script>
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function sendMessage(){
+ const field=document.getElementById('question');
+ const value=field.value.trim();
+ if(!value)return;
+ const chat=document.getElementById('chat');
+ const user=document.createElement('div');
+ user.className='message';
+ user.textContent='Ты: '+value;
+ chat.appendChild(user);
+ const answer=document.createElement('div');
+ answer.className='message';
+ answer.textContent='ASTRO AI: Интерфейс работает! Для настоящего интеллектуального ответа необходимо подключить AI-модель.';
+ chat.appendChild(answer);
+ field.value='';
+}
+
+function getProjects(){
+ return JSON.parse(localStorage.getItem('astroProjects')||'[]');
+}
+
+function addProject(){
+ const name=document.getElementById('projectName').value.trim();
+ const desc=document.getElementById('projectDesc').value.trim();
+ if(!name){alert('Введи название проекта');return}
+ const projects=getProjects();
+ projects.push({name,desc});
+ localStorage.setItem('astroProjects',JSON.stringify(projects));
+ document.getElementById('projectName').value='';
+ document.getElementById('projectDesc').value='';
+ renderProjects();
+}
+
+function renderProjects(){
+ const box=document.getElementById('projectList');
+ box.innerHTML='';
+ getProjects().forEach((p,i)=>{
+  const card=document.createElement('div');
+  card.className='card';
+  const title=document.createElement('h3');
+  title.textContent=p.name;
+  const desc=document.createElement('p');
+  desc.textContent=p.desc;
+  const del=document.createElement('button');
+  del.textContent='Удалить';
+  del.onclick=()=>{
+   const projects=getProjects();
+   projects.splice(i,1);
+   localStorage.setItem('astroProjects',JSON.stringify(projects));
+   renderProjects();
+  };
+  card.append(title,desc,del);
+  box.appendChild(card);
+ });
+}
+
+function saveIdea(nameId,descId){
+ const name=document.getElementById(nameId).value.trim();
+ const desc=document.getElementById(descId).value.trim();
+ if(!name){alert('Введи название');return}
+ const projects=getProjects();
+ projects.push({name,desc});
+ localStorage.setItem('astroProjects',JSON.stringify(projects));
+ alert('Идея сохранена в проектах!');
+}
+
+function saveText(){
+ const value=document.getElementById('creativeText').value.trim();
+ if(!value){alert('Сначала напиши текст');return}
+ const projects=getProjects();
+ projects.push({name:'Творческая идея',desc:value});
+ localStorage.setItem('astroProjects',JSON.stringify(projects));
+ alert('Текст сохранён!');
+}
+
+renderProjects();
+</script>
+</body>
+</html>
